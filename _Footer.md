@@ -1,4 +1,3 @@
---
 * [Home][home]
 
 [home]: https://github.com/OpenCVApple/wiki/Home
