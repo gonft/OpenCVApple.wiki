@@ -6,6 +6,6 @@ __OpenCV__는 [Gary Bradsky](https://www.linkedin.com/in/garybradski)가 1999 �
 
 __OpenCV__는 [C++](), [Python](), [Java]() 등 다양한 프로그래밍 언어를 지원하며 Windows, Linux, OS X, Android 및 iOS 등 다양한 플랫폼에서 사용할 수 있습니다. CUDA 및 [OpenCL](http://opencv.org/platforms/opencl.html) 기반의 고속 GPU 작동을위한 인터페이스도 활발히 개발 중입니다.
 
-눈치 챘나요? :sunglasses: OpenCV 로고 모양이 알파벳 'O', 'C', 'V'를 형상화 한것 이라는걸...  
+혹시:sunglasses: 눈치 챘나요? OpenCV 로고 모양이 알파벳 'O', 'C', 'V'를 형상화 한것 이라는걸...  
 ![Alt Kanizsa triangle optical](http://www.123opticalillusions.com/pages/kanizsa_triangle.gif)  
 덤으로 삼각형 착시현상도 일으키네요 ㅋㅋ  
