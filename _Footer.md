@@ -1,4 +1,4 @@
-[Home][home]
+[시작페이지][home]
 
 [home]: https://github.com/reynoldssb/OpenCVApple/wiki
 [techdocs]: https://github.com/OpenCVApple/wiki/Technical-documentation
