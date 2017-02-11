@@ -5,5 +5,5 @@
 ### 목차  
 * [OpenCV 소개](https://github.com/reynoldssb/OpenCVApple/wiki/OpenCV-소개)
 * [빌드 가이드](https://github.com/reynoldssb/OpenCVApple/wiki/빌드-가이드)
-* [xcode에서 opencv2.framework 사용하기]()
+* [xcode에서 opencv2.framework 사용하기](https://github.com/proghjy/OpenCVApple/wiki/xcode에서-opencv2.framework-사용하기)
 * [튜토리얼](https://github.com/reynoldssb/OpenCVApple/wiki/튜토리얼)
