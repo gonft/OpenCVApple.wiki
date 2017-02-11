@@ -53,20 +53,250 @@ A.copyTo(G);
 
  이것은 픽셀 값을 저장하는 방법입니다. 사용된 색상 공간과 데이터 유형을 선택할 수 있습니다. 색상 공간은 주어진 색상을 코딩하기 위해 색상 구성 요소를 결합하는 방법을 나타냅니다. 가장 단순한 것은 그레이 스케일입니다. 
 
- 다채로운 방법을 위해 우리는 훨씬더 다양한 메소드들을 선택할수 있습니다. RGB와 Alpha(A)가 추가된 RGBA가 있습니다.
-
-그러나 각기 다른 장점을 가진 다른 많은 컬러 스페이스들도 있습니다.
-
+ 다채로운 방법을 위해 우리는 훨씬더 다양한 메소드들을 선택할수 있습니다. 평범하게는 RGB와 Alpha(A)가 추가된 RGBA가 있고 이밖에 각기 다른 장점을 가진 다른 여러 컬러 스페이스들도 있습니다.
+  
 **이해하기 쉽게 아래의 이미지링크를 참조하였습니다 클릭하면 위키로 이동합니다.**
+  
+[![RGB](https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/RGBCube_b.svg/400px-RGBCube_b.svg.png)](https://ko.wikipedia.org/wiki/RGB_가산혼합)  
+OpenCV 표준 디스플레이 시스템은 RGB 컬러 스페이스입니다.
 
-[![RGB](https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/RGBCube_b.svg/400px-RGBCube_b.svg.png)](https://ko.wikipedia.org/wiki/RGB_가산혼합)
-[![CMYK](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Synthese-.svg/420px-Synthese-.svg.png)](https://ko.wikipedia.org/wiki/CMYK_감산혼합)  
 [![HSV](https://upload.wikimedia.org/wikipedia/commons/f/f1/HSV_cone.jpg)](https://ko.wikipedia.org/wiki/HSV_색_공간)  
+
 [![YCrCb](https://upload.wikimedia.org/wikipedia/commons/b/b8/YCbCr.GIF)](https://ko.wikipedia.org/wiki/YCbCr)  
-[![l*a*b*](http://4.bp.blogspot.com/-ptCTwRd5HYQ/UeiH3gV43rI/AAAAAAAAAQ4/nlftpKrrqYE/s1600/VNMX.png)](https://ko.wikipedia.org/wiki/Lab_색_공간)
+YCrCb는 널리 사용되는 JPEG 이미지 형식에서 사용됩니다.
+
+[![l*a*b*](http://4.bp.blogspot.com/-ptCTwRd5HYQ/UeiH3gV43rI/AAAAAAAAAQ4/nlftpKrrqYE/s1600/VNMX.png)](https://ko.wikipedia.org/wiki/Lab_색_공간)  
+cie L*a*b*는 지각 적으로 균일한 색상 공간으로, 주어진 색상과 다른 색상의 거리를 측정해야하는 경우 편리합니다.
+
+[![CMYK](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Synthese-.svg/420px-Synthese-.svg.png)](https://ko.wikipedia.org/wiki/CMYK_감산혼합)  
 
 ![A comparison of the chromaticities enclosed by some color spaces.](https://upload.wikimedia.org/wikipedia/commons/3/37/Colorspace.png)  
 
+## 명시적으로 Mat객체 생성하기
+
+아래와 같이 여러가지 방법으로 Mat객체를 만드는것을 학습합니다.
+
+```C++
+//
+//  main.cpp
+//  opencv-tutorial
+//
+//  Created by Jaeyong Han on 2017. 2. 11..
+//  Copyright © 2017년 Jaeyong Han. All rights reserved.
+//
+
+#include <iostream>
+#include <opencv2/opencv.hpp>
+
+using namespace cv;
+using namespace std;
+
+static void help()
+{
+    cout
+    << "\n--------------------------------------------------------------------------" << endl
+    << "This program shows how to create matrices(cv::Mat) in OpenCV and its serial"
+    << " out capabilities"                                                            << endl
+    << "That is, cv::Mat M(...); M.create and cout << M. "                            << endl
+    << "Shows how output can be formated to OpenCV, python, numpy, csv and C styles." << endl
+    << "Usage:"                                                                       << endl
+    << "./mat_the_basic_image_container"                                              << endl
+    << "--------------------------------------------------------------------------"   << endl
+    << endl;
+}
+
+int main(int argc, const char * argv[]) {
+    help();
+    // create by using the constructor
+    //! [constructor]
+    Mat M(2,2, CV_8UC3, Scalar(0,0,255));
+    cout << "M = " << endl << " " << M << endl << endl;
+    //! [constructor]
+    
+    // create by using the create function()
+    //! [create]
+    M.create(4,4, CV_8UC(2));
+    cout << "M = "<< endl << " "  << M << endl << endl;
+    //! [create]
+    
+    // create multidimensional matrices
+    //! [init]
+    int sz[3] = {2,2,2};
+    Mat L(3,sz, CV_8UC(1), Scalar::all(0));
+    //! [init]
+    
+    // Cannot print via operator <<
+    
+    // Create using MATLAB style eye, ones or zero matrix
+    //! [matlab]
+    Mat E = Mat::eye(4, 4, CV_64F);
+    cout << "E = " << endl << " " << E << endl << endl;
+    Mat O = Mat::ones(2, 2, CV_32F);
+    cout << "O = " << endl << " " << O << endl << endl;
+    Mat Z = Mat::zeros(3,3, CV_8UC1);
+    cout << "Z = " << endl << " " << Z << endl << endl;
+    //! [matlab]
+    
+    // create a 3x3 double-precision identity matrix
+    //! [comma]
+    Mat C = (Mat_<double>(3,3) << 0, -1, 0, -1, 5, -1, 0, -1, 0);
+    cout << "C = " << endl << " " << C << endl << endl;
+    //! [comma]
+    
+    //! [clone]
+    Mat RowClone = C.row(1).clone();
+    cout << "RowClone = " << endl << " " << RowClone << endl << endl;
+    //! [clone]
+    
+    // Fill a matrix with random values
+    //! [random]
+    Mat R = Mat(3, 2, CV_8UC3);
+    randu(R, Scalar::all(0), Scalar::all(255));
+    //! [random]
+    
+    // Demonstrate the output formating options
+    //! [out-default]
+    cout << "R (default) = " << endl <<        R           << endl << endl;
+    //! [out-default]
+    //! [out-python]
+    cout << "R (python)  = " << endl << format(R, Formatter::FMT_PYTHON) << endl << endl;
+    //! [out-python]
+    //! [out-numpy]
+    cout << "R (numpy)   = " << endl << format(R, Formatter::FMT_NUMPY ) << endl << endl;
+    //! [out-numpy]
+    //! [out-csv]
+    cout << "R (csv)     = " << endl << format(R, Formatter::FMT_CSV   ) << endl << endl;
+    //! [out-csv]
+    //! [out-c]
+    cout << "R (c)       = " << endl << format(R, Formatter::FMT_C     ) << endl << endl;
+    //! [out-c]
+    
+    //! [out-point2]
+    Point2f P(5, 1);
+    cout << "Point (2D) = " << P << endl << endl;
+    //! [out-point2]
+    
+    //! [out-point3]
+    Point3f P3f(2, 6, 7);
+    cout << "Point (3D) = " << P3f << endl << endl;
+    //! [out-point3]
+    
+    //! [out-vector]
+    vector<float> v;
+    v.push_back( (float)CV_PI);   v.push_back(2);    v.push_back(3.01f);
+    cout << "Vector of floats via Mat = " << Mat(v) << endl << endl;
+    //! [out-vector]
+    
+    //! [out-vector-points]
+    vector<Point2f> vPoints(20);
+    for (size_t i = 0; i < vPoints.size(); ++i)
+        vPoints[i] = Point2f((float)(i * 5), (float)(i % 7));
+    cout << "A vector of 2D Points = " << vPoints << endl << endl;
+    //! [out-vector-points]
+    return 0;
+}
+```
+
+Out put
+```console
+--------------------------------------------------------------------------
+This program shows how to create matrices(cv::Mat) in OpenCV and its serial out capabilities
+That is, cv::Mat M(...); M.create and cout << M. 
+Shows how output can be formated to OpenCV, python, numpy, csv and C styles.
+Usage:
+./mat_the_basic_image_container
+--------------------------------------------------------------------------
+
+M = 
+ [  0,   0, 255,   0,   0, 255;
+   0,   0, 255,   0,   0, 255]
+
+M = 
+ [  0,   0,   0,   0,   0,   0,   0,   0;
+   0,   0,   0,   0,   0,   0,   0,   0;
+   0,   0,   0,   0,   0,   0,   0,   0;
+   0,   0,   0,   0,   0,   0,   0,   0]
+
+E = 
+ [1, 0, 0, 0;
+ 0, 1, 0, 0;
+ 0, 0, 1, 0;
+ 0, 0, 0, 1]
+
+O = 
+ [1, 1;
+ 1, 1]
+
+Z = 
+ [  0,   0,   0;
+   0,   0,   0;
+   0,   0,   0]
+
+C = 
+ [0, -1, 0;
+ -1, 5, -1;
+ 0, -1, 0]
+
+RowClone = 
+ [-1, 5, -1]
+
+R (default) = 
+[ 91,   2,  79, 179,  52, 205;
+ 236,   8, 181, 239,  26, 248;
+ 207, 218,  45, 183, 158, 101]
+
+R (python)  = 
+[[[ 91,   2,  79], [179,  52, 205]],
+ [[236,   8, 181], [239,  26, 248]],
+ [[207, 218,  45], [183, 158, 101]]]
+
+R (numpy)   = 
+array([[[ 91,   2,  79], [179,  52, 205]],
+       [[236,   8, 181], [239,  26, 248]],
+       [[207, 218,  45], [183, 158, 101]]], dtype='uint8')
+
+R (csv)     = 
+ 91,   2,  79, 179,  52, 205
+236,   8, 181, 239,  26, 248
+207, 218,  45, 183, 158, 101
+
+
+R (c)       = 
+{ 91,   2,  79, 179,  52, 205,
+ 236,   8, 181, 239,  26, 248,
+ 207, 218,  45, 183, 158, 101}
+
+Point (2D) = [5, 1]
+
+Point (3D) = [2, 6, 7]
+
+Vector of floats via Mat = [3.1415927;
+ 2;
+ 3.01]
+
+A vector of 2D Points = [0, 0;
+ 5, 1;
+ 10, 2;
+ 15, 3;
+ 20, 4;
+ 25, 5;
+ 30, 6;
+ 35, 0;
+ 40, 1;
+ 45, 2;
+ 50, 3;
+ 55, 4;
+ 60, 5;
+ 65, 6;
+ 70, 0;
+ 75, 1;
+ 80, 2;
+ 85, 3;
+ 90, 4;
+ 95, 5]
+
+Program ended with exit code: 0
+```
 
 ## Jump to definition
    * [imread](http://docs.opencv.org/master/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56)()
