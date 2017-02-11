@@ -23,12 +23,9 @@
 ```c++
 Mat A, C;                          // 단순히 새로운 해더들만 만들어냅니다.
 A = imread(argv[1], IMREAD_COLOR); // A Mat Object에 행렬을 할당하는 메소드를 사용합니다.
-Mat B(A);                          // 생성자를이용해 복사하였다
-C = A;                             // Assignment operator
+Mat B(A);                          // 생성자를 이용해 복사
+C = A;                             // 할당 연산
 ```
-* 정의 이동
-   * [imread](http://docs.opencv.org/master/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56)
-   * [IMREAD_COLOR](http://docs.opencv.org/master/d4/da8/group__imgcodecs.html#gga61d9b0126a3e57d9277ac48327799c80af660544735200cbe942eea09232eb822)  
   
  위의 모든 객체는 결국 동일한 단일 데이터 행렬을 참조합니다. 그러나 헤더는 서로 다르며 그 중 하나를 사용하여 수정하면 다른 모든 헤더에도 영향을 미칩니다. 실제로 서로 다른 객체는 동일한 기본 데이터에 다른 엑세스 방법을 제공합니다. 그럼에도 불구하고 그들의 헤더 부분은 다릅니다. 가장 흥미로운 부분은 전체 데이터의 하위 섹션만을 참조하는 헤더를 만들 수 있다는 것입니다. 예를들어 이미지에서 관심 영역(ROI:Region of Interest)을 만들려면 새 바운더리를 가지고있는 새로운 해더를 만듭니다.
 
@@ -36,3 +33,10 @@ C = A;                             // Assignment operator
 Mat D (A, Rect(10, 10, 100, 100) );  // using a rectangle
 Mat E = A(Range::all(), Range(1,3)); // using row and column boundaries
 ```
+
+이제 우리는 행렬 자체가 더이상 필요하지 않을 때 정리 작업을 담당하는 여러 Mat 객체에 속할 수 있는지 물어 볼 수 있습니다. 짧게 대답하면 그것을 사용한 마지막 객체 입니다. 이것은 참조 카운팅 메커니즘을 사용하여 처리됩니다. 누군가 Mat 객체의 헤더를 복사 할 때마다 행렬에 대한 참조 카운터가 증가합니다. 헤더가 정리 될 때마다 카운터가 감소합니다. 카운터가 0에 도달하면(더 이상 어디서도 참조하지 않는 다는 의미) 행렬도 해제됩니다. 때로는 행렬 자체도 복사하려고하므로 OpenCV는 'cv::Mat::clone()' 및 'cv::Mat::copyTo()' 함수를 제공합니다.
+
+
+* 정의 이동
+   * [imread](http://docs.opencv.org/master/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56)
+   * [IMREAD_COLOR](http://docs.opencv.org/master/d4/da8/group__imgcodecs.html#gga61d9b0126a3e57d9277ac48327799c80af660544735200cbe942eea09232eb822) 
