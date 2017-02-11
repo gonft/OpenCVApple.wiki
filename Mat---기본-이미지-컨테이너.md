@@ -20,21 +20,52 @@
 
  이 문제를 해결하기 위해 OpenCV는 참조 계산 시스템을 사용합니다. 아이디어는 각 Mat 객체가 고유한 헤더를 가지고 있지만 행렬은 행렬 포인터가 동일한 주소를 가리킴으로써 두 인스턴스간에 공유 될 수 있습니다. 또한 복사 작업자는 데이터 자체가 아니라 큰 행렬에 대한 헤더와 포인터만 복사합니다.
 
-```c++
-Mat A, C;                          // 단순히 새로운 해더들만 만들어냅니다.
+```C++
+Mat A, C;                          // 단순히 새로운 헤더들만 만들어냅니다.
 A = imread(argv[1], IMREAD_COLOR); // A Mat Object에 행렬을 할당하는 메소드를 사용합니다.
-Mat B(A);                          // 생성자를 이용해 복사
-C = A;                             // 할당 연산
+Mat B(A);                          // 복사생성자를 사용 (헤더만 새로 생성된다, 매트릭스는 동일하게 참조)
+C = A;                             // 할당 연산자 사용 (헤더만 새로 생성된다, 매트릭스는 동일하게 참조)
 ```
   
  위의 모든 객체는 결국 동일한 단일 데이터 행렬을 참조합니다. 그러나 헤더는 서로 다르며 그 중 하나를 사용하여 수정하면 다른 모든 헤더에도 영향을 미칩니다. 실제로 서로 다른 객체는 동일한 기본 데이터에 다른 엑세스 방법을 제공합니다. 그럼에도 불구하고 그들의 헤더 부분은 다릅니다. 가장 흥미로운 부분은 전체 데이터의 하위 섹션만을 참조하는 헤더를 만들 수 있다는 것입니다. 예를들어 이미지에서 관심 영역(ROI:Region of Interest)을 만들려면 새 바운더리를 가지고있는 새로운 해더를 만듭니다.
 
-```c++
+```C++
 Mat D (A, Rect(10, 10, 100, 100) );  // using a rectangle
 Mat E = A(Range::all(), Range(1,3)); // using row and column boundaries
 ```
 
 이제 우리는 행렬 자체가 더이상 필요하지 않을 때 정리 작업을 담당하는 여러 Mat 객체에 속할 수 있는지 물어 볼 수 있습니다. 짧게 대답하면 그것을 사용한 마지막 객체 입니다. 이것은 참조 카운팅 메커니즘을 사용하여 처리됩니다. 누군가 Mat 객체의 헤더를 복사 할 때마다 행렬에 대한 참조 카운터가 증가합니다. 헤더가 정리 될 때마다 카운터가 감소합니다. 카운터가 0에 도달하면(더 이상 어디서도 참조하지 않는 다는 의미) 행렬도 해제됩니다. 때로는 행렬 자체도 복사하려고하므로 OpenCV는 `cv::Mat::clone()` 및 `cv::Mat::copyTo()` 함수를 제공합니다.
+
+```C++
+Mat F = A.clone();
+Mat G;
+A.copyTo(G);
+```
+
+이제 Mat 객체 `F` 또는 `G`를 수정해도 Mat 헤더가 가리키는 행렬에는 영향을 주지 않습니다. 이 모든 것에서 기억해야할 사항은 다음과 같습니다.
+
+* OpenCV 기능에 대한 출력 이미지 할당은 자동입니다 (별도로 지정하지 않는 한).
+* OpenCV C++ 인터페이스로 메모리 관리에 대해 생각할 필요가 없습니다.
+* 할당 연산자(`=`)와 복사생성자(`Mat B(A)`)는 헤더 만 복사합니다.
+* 이미지의 기본 행렬은 `cv::Mat::clone()` 및 `cv::Mat::copyTo()` 함수를 사용하여 복사 할 수 있습니다.
+
+## 강력한 메서드들
+
+ 이것은 픽셀 값을 저장하는 방법입니다. 사용된 색상 공간과 데이터 유형을 선택할 수 있습니다. 색상 공간은 주어진 색상을 코딩하기 위해 색상 구성 요소를 결합하는 방법을 나타냅니다. 가장 단순한 것은 그레이 스케일입니다. 
+
+ 다채로운 방법을 위해 우리는 훨씬더 다양한 메소드들을 선택할수 있습니다. RGB와 Alpha(A)가 추가된 RGBA가 있습니다.
+
+그러나 각기 다른 장점을 가진 다른 많은 컬러 스페이스들도 있습니다.
+
+**이해하기 쉽게 아래의 이미지링크를 참조하였습니다 클릭하면 위키로 이동합니다.**
+
+[![RGB](https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/RGBCube_b.svg/400px-RGBCube_b.svg.png)](https://ko.wikipedia.org/wiki/RGB_가산혼합)
+[![CMYK](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Synthese-.svg/420px-Synthese-.svg.png)](https://ko.wikipedia.org/wiki/CMYK_감산혼합)  
+[![HSV](https://upload.wikimedia.org/wikipedia/commons/f/f1/HSV_cone.jpg)](https://ko.wikipedia.org/wiki/HSV_색_공간)  
+[![YCrCb](https://upload.wikimedia.org/wikipedia/commons/b/b8/YCbCr.GIF)](https://ko.wikipedia.org/wiki/YCbCr)  
+[![l*a*b*](http://4.bp.blogspot.com/-ptCTwRd5HYQ/UeiH3gV43rI/AAAAAAAAAQ4/nlftpKrrqYE/s1600/VNMX.png)](https://ko.wikipedia.org/wiki/Lab_색_공간)
+
+![A comparison of the chromaticities enclosed by some color spaces.](https://upload.wikimedia.org/wikipedia/commons/3/37/Colorspace.png)  
 
 
 ## Jump to definition
