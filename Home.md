@@ -5,4 +5,4 @@
 ### 목차  
 * [OpenCV 소개](https://github.com/reynoldssb/OpenCVApple/wiki/OpenCV-소개)
 * [빌드 가이드](https://github.com/reynoldssb/OpenCVApple/wiki/빌드-가이드)
-* [문서](https://github.com/reynoldssb/OpenCVApple/wiki/문서)
+* [튜토리얼](https://github.com/reynoldssb/OpenCVApple/wiki/튜토리얼)
