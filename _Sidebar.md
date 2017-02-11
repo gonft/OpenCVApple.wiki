@@ -3,4 +3,4 @@
    * [빌드 가이드](https://github.com/reynoldssb/OpenCVApple/wiki/빌드-가이드)
 * [Tutorial](https://github.com/reynoldssb/OpenCVApple/wiki/튜토리얼)
    * [핵심 기능 ( core module )](https://github.com/proghjy/OpenCVApple/wiki/핵심기능-(-Core-module-))
-      * [Mat - 기본 이미지 컨테이너](https://github.com/proghjy/OpenCVApple/wiki/Mat---기본-이미지-컨테이너)  
+      * [Mat](https://github.com/proghjy/OpenCVApple/wiki/Mat---기본-이미지-컨테이너)
