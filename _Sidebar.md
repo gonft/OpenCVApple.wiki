@@ -1,6 +1,7 @@
 * [Home](https://github.com/reynoldssb/OpenCVApple/wiki)
    * [OpenCV 소개](https://github.com/reynoldssb/OpenCVApple/wiki/OpenCV-소개)
    * [빌드 가이드](https://github.com/reynoldssb/OpenCVApple/wiki/빌드-가이드)
+   * [xcode에서 opencv2.framework 사용하기]()
 * [Tutorial](https://github.com/reynoldssb/OpenCVApple/wiki/튜토리얼)
    * [핵심 기능 ( core module )](https://github.com/proghjy/OpenCVApple/wiki/핵심기능-(-Core-module-))
       * [Mat](https://github.com/proghjy/OpenCVApple/wiki/Mat---기본-이미지-컨테이너)
