@@ -22,8 +22,8 @@
 
 우리의 테스트 케이스 프로그램(그리고 여기에 제시된 샘플)은 다음을 따라할 것입니다: 콘솔 라인 이미지 요소(컬러 또는 그레이 스케일 수도 있다)를 읽고 주어진 콘솔 라인 정수 요소들의 감소를 적용한다. OpenCV에서는 현재 픽셀 단위로 이미지를 통과하는 세 가지 주요 방법이 있습니다. 조금더 재미있게 만들기 위해 모든 방법을 사용하여 각 이미지를 스캔하고 사용된 시간을 출력하십시오.
 
-[여기]()에서 전체 소스 코드를 다운로드하거나 OpenCV의 심플 디렉토리에서 코어 섹션에 대한 `C++`자습서 코드를 찾아 볼 수 있습니다.
+[여기](https://github.com/proghjy/OpenCVApple/blob/master/tutorial_code/core/how_to_scan_images.cpp/how_to_scan_images.cpp)에서 전체 소스 코드를 다운로드하거나 OpenCV의 심플 디렉토리에서 코어 섹션에 대한 `C++`자습서 코드를 찾아 볼 수 있습니다.
 
-```
-
+```terminal
+how_to_scan_images imageName.jpg intValueToReduce [G]
 ```
