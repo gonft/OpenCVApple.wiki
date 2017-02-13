@@ -24,6 +24,8 @@
 
 [여기](https://github.com/proghjy/OpenCVApple/blob/master/tutorial_code/core/how_to_scan_images.cpp/how_to_scan_images.cpp)에서 전체 소스 코드를 다운로드하거나 OpenCV의 심플 디렉토리에서 코어 섹션에 대한 `C++`자습서 코드를 찾아 볼 수 있습니다.
 
+코드에대한 상세한 설명은 [여기](https://annot.io/github.com/proghjy/OpenCVApple/blob/master/tutorial_code/core/how_to_scan_images.cpp/how_to_scan_images.cpp)를 참고하세요 😈 
+
 ```terminal
 how_to_scan_images imageName.jpg intValueToReduce [G]
 ```
