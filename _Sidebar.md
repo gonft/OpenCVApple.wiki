@@ -5,3 +5,4 @@
 * [튜토리얼](https://github.com/reynoldssb/OpenCVApple/wiki/튜토리얼)
    * [핵심 기능 ( core module )](https://github.com/proghjy/OpenCVApple/wiki/핵심기능-(-Core-module-))
       * [Mat](https://github.com/proghjy/OpenCVApple/wiki/Mat---기본-이미지-컨테이너)
+      * [Scan Image, LUT](https://github.com/proghjy/OpenCVApple/wiki/어떻게-OpenCV로-이미지,-LUT(Look-Up-Table)-및-시간측정을-스캔-할까요%3F)
