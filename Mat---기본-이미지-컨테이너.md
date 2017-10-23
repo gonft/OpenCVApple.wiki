@@ -75,7 +75,7 @@ cie L*a*b*는 지각 적으로 균일한 색상 공간으로, 주어진 색상�
 ## 명시적으로 Mat객체 생성하기
 
 아래 예제를통해 여러가지 방법으로 Mat객체를 만드는것을 학습합니다.  
-[Annot.io](annot.io) 에서 [예제보기](https://annot.io/github.com/proghjy/OpenCVApple/blob/d4e1945c7c4b5f563deb1190da1ab2f77ee17089/tutorial_code/core/mat.cpp)  
+[예제보기](https://annot.io/github.com/proghjy/OpenCVApple/blob/d4e1945c7c4b5f563deb1190da1ab2f77ee17089/tutorial_code/core/mat.cpp)  
 
 ## Jump to definition
    * [imread](http://docs.opencv.org/master/d4/da8/group__imgcodecs.html#ga288b8b3da0892bd651fce07b3bbd3a56)()
